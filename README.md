@@ -2,6 +2,28 @@
 
 A central index for anomaly detection studies, from unsupervised baselines to alert-budget policies. The project tracks below are planned; no dataset has been validated yet, so there are no reported model results.
 
+## System design overview
+
+The diagram is a reference architecture, not an implemented service.
+
+```mermaid
+flowchart LR
+    A["Events and time-series observations"] --> B["Ingest, validate and time-align"]
+    B --> C["Versioned observations and features"]
+    C --> D["Fit unsupervised or seasonal baseline"]
+    D --> E["Anomaly scores and residuals"]
+    C --> E
+    E --> F["Validation: select alert-budget threshold"]
+    F --> G["Score incoming observations"]
+    G --> H["Threshold, deduplicate and prioritize alerts"]
+    H --> I["Analyst review"]
+    I --> J["Delayed labels and feedback"]
+    J --> K["Monitor recall, alert rate and drift"]
+    G --> K
+    K --> L["Re-evaluate and retrain"]
+    L --> D
+```
+
 ## Project tracks
 
 | ID | Project | Question | Planned method | Status |
